@@ -32,7 +32,8 @@ tools/
 │   ├── settings.json   # The preset data
 │   └── settings.js     # The API over it (applyProfile, adaptersForTools, ...)
 ├── insights/       # Model-facing knowledge modules distilled from applications
-│   └── artinsight/ # e.g. ArtInsight — accessible artwork descriptions
+│   ├── artinsight/ # e.g. ArtInsight — accessible artwork descriptions
+│   └── sim-access/ # Nonvisual, keyboard-first science simulation labs
 ├── utils/          # Shared utilities
 │   ├── ai.js       # AI provider abstraction
 │   ├── dom.js      # DOM manipulation helpers
