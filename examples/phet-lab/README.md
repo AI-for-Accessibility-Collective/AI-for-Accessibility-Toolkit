@@ -23,7 +23,7 @@ A PhET simulation draws its experiment on a canvas. PhET also builds a described
 | D, R, H, Z | Describe, repeat, help, undo |
 | Escape | Stop speech and close the panel |
 
-A simulation with an entry in `SIMULATIONS` (in `phet-lab.js`) gets reviewed names, units in words, steps, a scene and terms. Buoyancy: Basics has one. Any other PhET simulation with a described layer gets a generic lab, made from PhET's own names and text.
+A simulation with an entry in `SIMULATIONS` (in `phet-lab.js`) gets reviewed names, units in words, steps, a scene and terms. Buoyancy: Basics and Resistance in a Wire have one. Any other PhET simulation with a described layer gets a generic lab, made from PhET's own names and text.
 
 ## Try it
 
@@ -62,7 +62,8 @@ An entry is a few lines of data. The comment above `SIMULATIONS` gives each fiel
 ## What was checked
 
 - `try.mjs` on PhET's live Buoyancy: Basics: the three topics, each setting both ways, the limits, undo, each reading, grabbing and letting go of the block, and reset. `disable()` left nothing on the page.
-- The generic lab on PhET's live Friction, Balloons and Static Electricity, and Resistance in a Wire. On Bending Light, `enable()` returned false.
+- The generic lab on PhET's live Friction, Balloons and Static Electricity, and Resistance in a Wire.
+- The Resistance in a Wire entry was written by a small coding model (Claude Haiku) from the `sim-access-adapter` skill alone, in about ten minutes, as a trial of the skill. One sentence of its scene was rewritten by hand. `try.mjs` on PhET's live page: each setting both ways, the reading after each change, undo, and reset. On Bending Light, `enable()` returned false.
 - The published adapter in the real extension (Chromium 156, its user-script world) against a toolkit on this computer, on PhET's live Buoyancy: Basics and Balloons and Static Electricity.
 - `lintWebModule` finds nothing. `scripts/verify-adapters/run.mjs --check` passes on the toolkit's test pages, where the adapter has nothing to do and returns false. The toolkit has no test page with a simulation on it.
 
