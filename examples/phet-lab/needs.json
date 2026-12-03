@@ -1,0 +1,8 @@
+[
+  {
+    "id": "spoken-simulation",
+    "phrase": "Science simulations I can use by keyboard and hear",
+    "description": "Puts a PhET simulation's settings, readings and actions in one key area, and says what changed after each change.",
+    "abilities": "A simulation drawn on a canvas is hard to follow without seeing it: blindness, low vision, or looking away from the screen while working."
+  }
+]
