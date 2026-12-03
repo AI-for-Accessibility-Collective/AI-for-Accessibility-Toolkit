@@ -74,7 +74,8 @@ const sentence = (text) => { const t = clean(text); return !t || /[.!?]$/.test(t
 //   screen: text PhET's screen heading must contain for the entry to apply.
 //   settings: in PhET's Play Area order. find says which PhET control: its kind ('number', 'list',
 //     'choice', 'switch'), then its PhET name, or nth (0 is the first of that kind) where PhET
-//     gave it no name. unit is [one, many]. step replaces PhET's keyboard step.
+//     gave it no name. unit is [one, many]. step replaces PhET's keyboard step. digits is how
+//     many decimals PhET shows for it, when the value should be said that way ("0.50").
 //   readings: group is the name of PhET's box, pattern picks the line, say words it.
 //   actions: find by PhET's button name. label is what the lab says. held names what a Grab
 //     button hands over ("Holding the block.").
@@ -102,9 +103,9 @@ const SIMULATIONS = {
   'resistance-in-a-wire': {
     screen: 'Resistance in a Wire',
     settings: [
-      { find: { kind: 'number', name: 'rho, Resistivity' }, label: 'Resistivity', unit: ['ohm centimeter', 'ohm centimeters'] },
-      { find: { kind: 'number', name: 'L, Length' }, label: 'Length', unit: ['centimeter', 'centimeters'] },
-      { find: { kind: 'number', name: 'A, Area' }, label: 'Area', unit: ['square centimeter', 'square centimeters'] },
+      { find: { kind: 'number', name: 'rho, Resistivity' }, label: 'Resistivity', unit: ['ohm centimeter', 'ohm centimeters'], digits: 2 },
+      { find: { kind: 'number', name: 'L, Length' }, label: 'Length', unit: ['centimeter', 'centimeters'], digits: 2 },
+      { find: { kind: 'number', name: 'A, Area' }, label: 'Area', unit: ['square centimeter', 'square centimeters'], digits: 2 },
     ],
     readings: [
       { group: 'Resistance Equation', pattern: /Resistance is ([\d.]+) ohms/, say: (m) => `The wire's resistance is ${m[1]} ohms.` },
@@ -224,7 +225,7 @@ function createLab(s, toolkit, options) {
       for (const spec of entry.settings || []) {
         const kind = raw.settings.filter((c) => c.kind === spec.find.kind);
         const item = spec.find.name != null ? kind.find((c) => c.name === spec.find.name) : kind[spec.find.nth < 0 ? kind.length + spec.find.nth : spec.find.nth];
-        if (item) model.settings.push({ ...item, label: spec.label || item.name, unit: spec.unit, step: spec.step, id: `${spec.find.kind}:${spec.label}` });
+        if (item) model.settings.push({ ...item, label: spec.label || item.name, unit: spec.unit, step: spec.step, digits: spec.digits, id: `${spec.find.kind}:${spec.label}` });
       }
       for (const spec of entry.readings || []) {
         for (const r of raw.readings) {
@@ -259,7 +260,7 @@ function createLab(s, toolkit, options) {
   function valueText(item) {
     if (item.kind === 'number') {
       const value = numberOf(item);
-      if (item.unit && Number.isFinite(value)) return `${item.el.value} ${value === 1 ? item.unit[0] : item.unit[1]}`;
+      if (item.unit && Number.isFinite(value)) return `${item.digits != null ? value.toFixed(item.digits) : item.el.value} ${value === 1 ? item.unit[0] : item.unit[1]}`;
       return speakable(item.el.getAttribute('aria-valuetext') || item.el.value);
     }
     if (item.kind === 'switch') return item.el.checked ? 'on' : 'off';
