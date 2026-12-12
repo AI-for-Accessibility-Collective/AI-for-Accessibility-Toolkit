@@ -107,6 +107,16 @@ check('siteRelevance "all" matches any category', matchSkill(allSkill, { support
 
 // ---- ROUND-TRIP ------------------------------------------------------------
 check('serialize → parse preserves recipe', resolveSkill(parseSkill(serializeSkill(g))).settings.fontScale === 130);
+const bracketedMetadata = {
+  ...g,
+  name: '[Reading focus]',
+  description: '[Read calmly: hide distractions, widen the text]',
+};
+const parsedMetadata = parseSkill(serializeSkill(bracketedMetadata));
+check('serialize → parse preserves brackets in the name',
+  parsedMetadata.name === bracketedMetadata.name);
+check('serialize → parse preserves brackets and punctuation in the description',
+  parsedMetadata.description === bracketedMetadata.description);
 
 // ---- THE ENGINEER: LLM output variations -----------------------------------
 check('Engineer accepts clean output', parseBuiltSkill(GOOD, { tools }).valid);
