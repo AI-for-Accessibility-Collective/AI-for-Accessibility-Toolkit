@@ -92,8 +92,8 @@ import { taxonomy as defaultTaxonomy } from './taxonomy.js';
 
 const FRONTMATTER_RE = /^---\n([\s\S]*?)\n---\n?([\s\S]*)$/;
 
-// Parse a tiny YAML subset: `key: value`, where value is a plain string or an
-// inline list `[a, b, c]`. Enough for name/description/supportAreas/siteRelevance.
+// Parse strings for names and descriptions, including literal brackets.
+// The vocabulary fields also accept inline lists `[a, b, c]`.
 /**
  * @param {string} text
  * @returns {Record<string, any>}
@@ -107,7 +107,8 @@ function parseFrontmatter(text) {
     const key = m[1];
     /** @type {string|string[]} */
     let val = m[2].trim();
-    if (val.startsWith('[') && val.endsWith(']')) {
+    const isVocabulary = key === 'supportAreas' || key === 'siteRelevance';
+    if (isVocabulary && val.startsWith('[') && val.endsWith(']')) {
       val = val.slice(1, -1).split(',').map(s => s.trim().replace(/^["']|["']$/g, '')).filter(Boolean);
     } else {
       val = val.replace(/^["']|["']$/g, '');
