@@ -8,9 +8,10 @@ words built from the simulation's readings.
 
 Live labs: https://guidedot.io/labs/
 
-Source: the labs' repository, which is not public yet. The conventions are maintained there as six plain
-language design notes (principles, interface, language, scene, sound, learning
-arc). This module is a distillation of them, not a copy.
+Source: the labs' repository, which is not public yet. The conventions are
+maintained there as plain language design notes (principles, interface,
+language, scene, sound, learning arc). This module is a shorter version of
+them.
 
 Two words are used in a fixed way here. The **simulation** is the engine that
 computes the physics. The **lab** is the nonvisual interface around it, and the
@@ -47,7 +48,7 @@ had with blind and low vision learners is not yet written up here. See
 
 All exports live in [`index.js`](./index.js). It has no dependencies.
 
-- **`principles`**: twelve short rules, each with an `id`, a `title`, and a
+- **`principles`**: short rules, each with an `id`, a `title`, and a
   `rule`. For example, the simulation computes and the lab describes, and the
   learner sets the pace.
 
@@ -68,7 +69,7 @@ All exports live in [`index.js`](./index.js). It has no dependencies.
   display precision, phrases a speech engine misreads (`speechEngine`), and
   `helpText`.
 
-- **`sound`**: the `rules` a sound has to meet, the six `kinds` (state bed,
+- **`sound`**: the `rules` a sound has to meet, the `kinds` of sound (state bed,
   event sound, motion texture, beacon, change tone, undo rewind), and notes on
   `choosing`, `mapping` a reading to sound, `mixing` under speech, `teaching`
   the sounds, and `verifying`.

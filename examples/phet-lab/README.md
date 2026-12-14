@@ -1,6 +1,6 @@
 # PhET simulation lab
 
-A web adapter that makes a [PhET](https://phet.colorado.edu/) simulation usable without sight, on PhET's own page. It comes from the Stanford access labs (https://guidedot.io/labs/), which do the same on pages of their own.
+A web adapter that makes a [PhET](https://phet.colorado.edu/) simulation usable without sight, on PhET's own page. It comes from the Stanford accessible simulation labs (https://guidedot.io/labs/), which do the same on pages of their own.
 
 This is a research prototype. It has been checked with scripts, and no learner has tried it yet.
 
@@ -49,7 +49,7 @@ Then open a simulation's own address, such as https://phet.colorado.edu/sims/htm
 
 ## Adding a simulation
 
-An entry is a few lines of data. The comment above `SIMULATIONS` gives each field. The steps, the rules for the words, and the checks are in the `sim-access-adapter` skill in the access labs' repository, with the design skills it builds on.
+An entry is a few lines of data. The comment above `SIMULATIONS` gives each field. The steps, the rules for the words, and the checks are in the `sim-access-adapter` skill in the labs' repository, with the design skills it builds on.
 
 ## Limits
 
@@ -63,13 +63,14 @@ An entry is a few lines of data. The comment above `SIMULATIONS` gives each fiel
 
 - `try.mjs` on PhET's live Buoyancy: Basics: the three topics, each setting both ways, the limits, undo, each reading, grabbing and letting go of the block, and reset. `disable()` left nothing on the page.
 - The generic lab on PhET's live Friction, Balloons and Static Electricity, and Resistance in a Wire.
-- The Resistance in a Wire entry was written by a small coding model (Claude Haiku) from the `sim-access-adapter` skill alone, in about ten minutes, as a trial of the skill. One sentence of its scene was rewritten by hand. `try.mjs` on PhET's live page: each setting both ways, the reading after each change, undo, and reset. On Bending Light, `enable()` returned false.
-- The published adapter in the real extension (Chromium 156, its user-script world) against a toolkit on this computer, on PhET's live Buoyancy: Basics and Balloons and Static Electricity.
+- The Resistance in a Wire entry was added by following the `sim-access-adapter` skill, as a trial of the skill. `try.mjs` on PhET's live page: each setting both ways, the reading after each change, undo, and reset.
+- On Bending Light, which has no described layer, `enable()` returned false.
+- The published adapter in the real extension (Chromium 156, its user-script world) against a local toolkit, on PhET's live Buoyancy: Basics and Balloons and Static Electricity.
 - `lintWebModule` finds nothing. `scripts/verify-adapters/run.mjs --check` passes on the toolkit's test pages, where the adapter has nothing to do and returns false. The toolkit has no test page with a simulation on it.
 
 Not checked: a learner using it, how the speech sounds, a screen reader beside it, and any browser other than Chromium.
 
-## Two findings for the toolkit
+## Findings for the toolkit
 
 - **An adapter published with two `--runs-on` patterns restarted every 30 seconds.** Chrome returns a registered script's patterns sorted, the runtime compares them as written (`reconcile` in `extension/background.js`), finds a difference at each sync, and runs the adapter again in open pages. An adapter with state, such as an open panel, loses it. One pattern does not show this.
 - **An adapter cannot read values a page keeps in JavaScript and draws on a canvas.** For simulations this is most of the readings. A building block that reads named values from the page would make a full lab possible as an adapter.
