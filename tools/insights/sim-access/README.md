@@ -38,11 +38,19 @@ review with, and to put in a model prompt.
 ## What this is based on
 
 The conventions come from one team designing, building, and revising four
-labs. Many of the rules record a specific correction, such as a sentence that
-was heard wrong or a sound that turned out to be noise. There is no formal
-study behind them and no measured learning outcome. What testing the labs have
-had with blind and low vision learners is not yet written up here. See
-[Known gaps](#known-gaps).
+labs. We tested the labs with a blind learner and held a co-design session.
+That work shaped several of the conventions:
+
+- which information goes to sound and which to speech
+- introducing the sounds and terms one at a time, as representational
+  primitives, before the experiments build on them
+- dropping sounds that carry no information, such as cues that only
+  acknowledge a key press
+- letting the learner set the pace, so nothing starts by itself
+
+Many of the rules record a specific correction, such as a sentence that was
+heard wrong or a sound that turned out to be noise. There is no formal study
+behind them and no measured learning outcome. See [Known gaps](#known-gaps).
 
 ## Exports
 
@@ -80,9 +88,8 @@ All exports live in [`index.js`](./index.js). It has no dependencies.
   prediction (`predictionMoments`), and `conceptsKeptBack`.
 
 - **`learnerProfiles`**: the presentation variants (blind, low vision, sighted,
-  and fewer facts at a time). Each has a `testedWithLearners` flag: `false`
-  for the variants no learner has tried, and `null` for the blind variant
-  until its testing is written up.
+  and fewer facts at a time). Each has a `testedWithLearners` flag: `true`
+  for the blind variant, and `false` for the variants no learner has tried.
 
 - **`answerRules`**: rules for a model that answers a learner's typed question.
   `rules` are written as instructions to the model. `fixedReplies` are the
@@ -152,8 +159,8 @@ this module to match.
 
 - **Not a formal study.** The conventions come from one team's design and
   revision. They have not been evaluated in a controlled study, and no
-  learning outcome has been measured. Testing with blind learners is not yet
-  written up.
+  learning outcome has been measured. Testing so far is with a blind learner
+  and a co-design session, and it is not published.
 - **Low vision and working memory variants are untested with those learners.**
   The low vision and sighted presentations and "fewer facts at a time" are
   built, but have not been tried by learners with low vision or with limited

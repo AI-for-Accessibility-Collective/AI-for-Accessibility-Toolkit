@@ -77,9 +77,8 @@ test('learningArc: orientation with three topics, then experiments', () => {
   for (const key of ['orientation', 'terms', 'experiments']) assert.ok(isTextList(learningArc[key]), key);
 });
 
-test('learnerProfiles: the untested variants are marked untested', () => {
-  // null: what testing the blind presentation has had is not yet written up.
-  assert.equal(learnerProfiles.vision.blind.testedWithLearners, null);
+test('learnerProfiles: each variant says whether learners have tried it', () => {
+  assert.equal(learnerProfiles.vision.blind.testedWithLearners, true);
   assert.equal(learnerProfiles.vision.lowVision.testedWithLearners, false);
   assert.equal(learnerProfiles.fewerFactsAtATime.testedWithLearners, false);
 });

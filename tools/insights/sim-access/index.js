@@ -266,7 +266,7 @@ export const learningArc = {
 
 export const learnerProfiles = {
   vision: {
-    blind: { change: "The lab as described in this module.", testedWithLearners: null },
+    blind: { change: "The lab as described in this module.", testedWithLearners: true },
     lowVision: { change: "Shows the simulation beside the lab, enlarges text with high contrast, and stops narrating motion the learner can see.", testedWithLearners: false },
     sighted: { change: "Shows the simulation beside the lab and stops narrating motion the learner can see.", testedWithLearners: false },
   },
