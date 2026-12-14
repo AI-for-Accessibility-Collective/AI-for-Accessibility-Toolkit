@@ -133,8 +133,8 @@ model to draft the settings, readings, actions, and scene for a new simulation.
 
 ## Provenance and citation
 
-The labs are research from Stanford University by Sean Follmer, Hari
-Subramonyam, Saehui Hwang, and Bhavya Shah. They drive the published PhET
+The labs are research from Stanford University by Saehui Hwang, Bhavya Shah,
+Lin Wu, Sean Follmer, and Hari Subramonyam. They drive the published PhET
 Interactive Simulations from the University of Colorado Boulder, which compute
 all of the physics.
 
