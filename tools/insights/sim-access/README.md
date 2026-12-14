@@ -11,7 +11,7 @@ Live labs: https://guidedot.io/labs/
 Source: the labs' repository, which is not public yet. The conventions are
 maintained there as plain language design notes (principles, interface,
 language, scene, sound, learning arc). This module is a shorter version of
-them.
+them. A copy of the notes is in `examples/phet-lab/skills/`.
 
 Two words are used in a fixed way here. The **simulation** is the engine that
 computes the physics. The **lab** is the nonvisual interface around it, and the

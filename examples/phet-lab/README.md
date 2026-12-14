@@ -49,7 +49,7 @@ Then open a simulation's own address, such as https://phet.colorado.edu/sims/htm
 
 ## Adding a simulation
 
-An entry is a few lines of data. The comment above `SIMULATIONS` gives each field. The steps, the rules for the words, and the checks are in the `sim-access-adapter` skill in the labs' repository, with the design skills it builds on.
+An entry is a few lines of data. The comment above `SIMULATIONS` gives each field. The steps, the rules for the words, and the checks are in the `sim-access-adapter` skill in [`skills/`](./skills/), with the design skills it builds on: principles, interface, language, scene, sound, and learning arc. Point a coding agent at `skills/sim-access-adapter/SKILL.md` and name the simulation.
 
 ## Limits
 
