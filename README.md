@@ -224,7 +224,7 @@ toolkit/     Platform-agnostic core: Librarian, datastore, ability model, grants
              skill engine, ports, sync, protocol, surfaces, the tools registry,
              reference platform bindings, and the runnable demo hosts
 tools/       Developer catalog: adapters, auditors, validators, profiles, utils,
-             and the ArtInsight knowledge module under insights/
+             and the knowledge modules under insights/ (ArtInsight, sim-access)
 controller/  Optional text/voice control surface: ControlPort, grammar, mounts,
              remote transport, web UI, demo (a sibling; the core never depends on it)
 server/      Hosted HTTP service exposing the core to any language/runtime
