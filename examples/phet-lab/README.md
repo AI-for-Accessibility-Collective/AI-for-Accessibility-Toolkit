@@ -58,13 +58,15 @@ An entry is a few lines of data. The comment above `SIMULATIONS` gives each fiel
 - **No sounds of its own, no typed questions, no prediction questions.** The Stanford labs have them.
 - **English only.**
 - **One screen per entry.** Other screens get the generic lab.
-- **A simulation with several screens opens on PhET's home screen.** There the lab has no settings, and its actions are PhET's buttons for each screen. Choosing one with Control and Enter gives that screen's lab.
+- **A simulation with several screens opens on PhET's home screen.** There the lab says so, and its actions are PhET's buttons for each screen. Choosing one with Control and Enter opens that screen's lab and says what it has.
+- **The generic lab is only as good as PhET's own text.** Where PhET gave a list or a group of choices no name, the lab calls it "List 1" or "Choice 1". Some of PhET's help text comes through as readings. A screen PhET does not describe, such as those of Geometric Optics: Basics, gets a lab with nothing in it, and the lab says so.
 
 ## What was checked
 
 - `try.mjs` on PhET's live Buoyancy: Basics: the three topics, each setting both ways, the limits, undo, each reading, grabbing and letting go of the block, and reset. `disable()` left nothing on the page.
 - On Buoyancy: Basics with its home screen: choosing the Explore screen from the lab's actions, then the reviewed lab.
 - The generic lab on PhET's live Friction, Balloons and Static Electricity, and Resistance in a Wire.
+- A script ran the lab on more of PhET's simulations and their screens: Gravity Force Lab: Basics, Density, Buoyancy, Greenhouse Effect, Membrane Transport, Energy Skate Park: Basics, Ratio and Proportion, Build an Atom, Number Pairs, Kepler's Laws, John Travoltage and Circuit Construction Kit: DC. It changed every setting both ways, undid a change, read the readings, and went through the topics. No page errors, and nothing left on the page afterwards. On Quadrilateral, PhET's switches have no names, and the page raised errors when the lab changed them. Ohm's Law, Molarity, Coulomb's Law, Gravity Force Lab, Faraday's Law, Molecules and Light and Area Model Algebra returned false, as they have no described layer at their latest address.
 - The Resistance in a Wire entry was added by following the `sim-access-adapter` skill, as a trial of the skill. `try.mjs` on PhET's live page: each setting both ways, the reading after each change, undo, and reset.
 - On Bending Light, which has no described layer, `enable()` returned false.
 - The published adapter in the real extension (Chromium 156, its user-script world) against a local toolkit, on PhET's live Buoyancy: Basics and Balloons and Static Electricity.

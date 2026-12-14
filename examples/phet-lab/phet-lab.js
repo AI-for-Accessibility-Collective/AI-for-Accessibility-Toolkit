@@ -56,14 +56,15 @@
 const clean = (text) => String(text == null ? '' : text).replace(/[‪-‮⁦-⁩]/g, '').replace(/\s+/g, ' ').trim();
 
 // Units PhET writes as symbols, in words a speech engine reads correctly. Only after a number.
+// A one-letter unit also needs a space before it, so a name such as "Block 2A" is left alone.
 const UNIT_WORDS = [
   [/(\d)\s*kg\/L(?![A-Za-z])/g, '$1 kilograms per liter'], [/(\d)\s*kg\/m\^?3/g, '$1 kilograms per cubic meter'],
   [/(\d)\s*N\/m(?![A-Za-z])/g, '$1 newtons per meter'], [/(\d)\s*m\/s(?![A-Za-z])/g, '$1 meters per second'],
   [/(\d)\s*mol\/L(?![A-Za-z])/g, '$1 moles per liter'], [/(\d)\s*kg(?![A-Za-z])/g, '$1 kilograms'],
   [/(\d)\s*cm(?![A-Za-z])/g, '$1 centimeters'], [/(\d)\s*mA(?![A-Za-z])/g, '$1 milliamps'],
-  [/(\d)\s*N(?![A-Za-z])/g, '$1 newtons'], [/(\d)\s*L(?![A-Za-z])/g, '$1 liters'], [/(\d)\s*J(?![A-Za-z])/g, '$1 joules'],
-  [/(\d)\s*V(?![A-Za-z])/g, '$1 volts'], [/(\d)\s*A(?![A-Za-z])/g, '$1 amps'], [/(\d)\s*Ω/g, '$1 ohms'],
-  [/(\d)\s*m(?![A-Za-z])/g, '$1 meters'], [/(\d)\s*s(?![A-Za-z])/g, '$1 seconds'], [/(\d)\s*%/g, '$1 percent'], [/^%\s*/, 'Percent '],
+  [/(\d)\s+N(?![A-Za-z])/g, '$1 newtons'], [/(\d)\s+L(?![A-Za-z])/g, '$1 liters'], [/(\d)\s+J(?![A-Za-z])/g, '$1 joules'],
+  [/(\d)\s+V(?![A-Za-z])/g, '$1 volts'], [/(\d)\s+A(?![A-Za-z])/g, '$1 amps'], [/(\d)\s*Ω/g, '$1 ohms'],
+  [/(\d)\s+m(?![A-Za-z])/g, '$1 meters'], [/(\d)\s+s(?![A-Za-z])/g, '$1 seconds'], [/(\d)\s*%/g, '$1 percent'], [/^%\s*/, 'Percent '],
 ];
 const speakable = (text) => UNIT_WORDS.reduce((t, [from, to]) => t.replace(from, to), clean(text));
 const sentence = (text) => { const t = clean(text); return !t || /[.!?]$/.test(t) ? t : t + '.'; };
@@ -84,8 +85,8 @@ const SIMULATIONS = {
     screen: 'Explore',
     settings: [
       { find: { kind: 'list', nth: 0 }, label: 'Block material' },
-      { find: { kind: 'number', name: 'Density' }, label: 'Density', unit: ['kilogram per liter', 'kilograms per liter'], step: 0.1 },
-      { find: { kind: 'number', name: 'Volume' }, label: 'Volume', unit: ['liter', 'liters'], step: 0.1 },
+      { find: { kind: 'number', name: 'Density' }, label: 'Density', unit: ['kilogram per liter', 'kilograms per liter'], step: 0.1, digits: 2 },
+      { find: { kind: 'number', name: 'Volume' }, label: 'Volume', unit: ['liter', 'liters'], step: 0.1, digits: 2 },
       { find: { kind: 'list', nth: -1 }, label: 'Liquid' },
     ],
     readings: [
@@ -108,7 +109,7 @@ const SIMULATIONS = {
       { find: { kind: 'number', name: 'A, Area' }, label: 'Area', unit: ['square centimeter', 'square centimeters'], digits: 2 },
     ],
     readings: [
-      { group: 'Resistance Equation', pattern: /Resistance is ([\d.]+) ohms/, say: (m) => `The wire's resistance is ${m[1]} ohms.` },
+      { group: 'The Wire', pattern: /Resistance is ([\d.]+) ohms/, say: (m) => `The wire's resistance is ${m[1]} ohms.` },
     ],
     actions: [
       { find: { name: 'Reset All' }, label: 'Reset' },
@@ -161,7 +162,8 @@ function createLab(s, toolkit, options) {
     // The heading PhET put over a line of text, when it is not in a named box.
     const headingOver = (el, area) => {
       for (let box = el.parentElement; box && box !== area; box = box.parentElement) {
-        const heading = [...box.children].find((c) => /^H[3-6]$/.test(c.tagName) && clean(c.textContent));
+        const before = [...box.children].filter((c) => c.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING && !c.contains(el));
+        const heading = before.reverse().find((c) => /^H[3-6]$/.test(c.tagName) && clean(c.textContent));
         if (heading) return clean(heading.textContent);
         const label = box.id && labelIds.size && root.querySelector(`h3[id="${CSS.escape(box.id.replace('-primary-', '-label-'))}"], h4[id="${CSS.escape(box.id.replace('-primary-', '-label-'))}"]`);
         if (label && clean(label.textContent)) return clean(label.textContent);
@@ -263,7 +265,7 @@ function createLab(s, toolkit, options) {
     if (item.kind === 'number') {
       const value = numberOf(item);
       if (item.unit && Number.isFinite(value)) return `${item.digits != null ? value.toFixed(item.digits) : item.el.value} ${value === 1 ? item.unit[0] : item.unit[1]}`;
-      return speakable(item.el.getAttribute('aria-valuetext') || item.el.value);
+      return speakable(item.el.getAttribute('aria-valuetext') || (Number.isFinite(value) ? String(Math.round(value * 100) / 100) : item.el.value));
     }
     if (item.kind === 'switch') return item.el.checked ? 'on' : 'off';
     return currentOf(item);
@@ -348,7 +350,13 @@ function createLab(s, toolkit, options) {
         if (turn !== state.turn || !s.alive()) return;
         const model = rows();
         show(model);
-        const changed = model.readings.map((r) => r.say).filter((text) => !before.includes(text)).slice(0, 3);
+        // Readings under one heading: say the heading once.
+        let group = null;
+        const changed = model.readings.filter((r) => !before.includes(r.say)).slice(0, 3).map((r) => {
+          const again = !model.entry && r.group && r.group === group;
+          group = r.group;
+          return again ? sentence(speakable(r.text)) : r.say;
+        });
         const words = [lead, ...changed].filter(Boolean).join(' ');
         if (words) say(words);
       });
@@ -363,7 +371,14 @@ function createLab(s, toolkit, options) {
     if (model.entry && model.entry.terms) list.push({ name: 'Terms', text: model.entry.terms });
     return list;
   };
-  const experimentsLine = (model) => `Experiments. ${model.settings.length} settings, ${model.readings.length} readings, ${model.actions.length} actions. Left and Right choose a setting. Press H for all the keys.`;
+  const count = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+  const screensOf = (model) => model.actions.filter((a) => a.kind !== 'undo');
+  const isHome = (model) => !model.settings.length && screensOf(model).length > 0 && screensOf(model).every((a) => a.label.endsWith('Screen'));
+  const experimentsLine = (model) => {
+    if (isHome(model)) return `This is the simulation's home screen. It has ${count(screensOf(model).length, 'screen')}. Control with Left and Right choose one. Control with Enter opens it.`;
+    if (!model.settings.length && !model.readings.length && !screensOf(model).length) return 'Experiments. PhET describes no controls on this screen, so the lab has nothing to offer here.';
+    return `Experiments. ${count(model.settings.length, 'setting')}, ${count(model.readings.length, 'reading')}, ${count(model.actions.length, 'action')}. Left and Right choose a setting. Press H for all the keys.`;
+  };
   function startExperiments(model) {
     state.part = 'experiments';
     say(experimentsLine(model));
@@ -402,7 +417,9 @@ function createLab(s, toolkit, options) {
     }
     takeFocusBack();
     const after = rows();
-    const now = pick(after.settings, state.setting);
+    const at = after.settings.findIndex((c) => c.el === item.el);
+    if (at >= 0) state.setting = at;
+    const now = at >= 0 ? after.settings[at] : pick(after.settings, state.setting);
     show(after);
     if (limit) return say(settingLine(now || item) + limit);
     state.undo.push({ id: item.id, before });
@@ -437,7 +454,17 @@ function createLab(s, toolkit, options) {
     }
     keys.focus();
     state.undo.length = 0;
-    outcome(readings, say(sentence(item.label)), '');
+    const title = model.title, said = say(sentence(item.label));
+    // PhET needs a moment to put another screen in front. A new screen is announced as a
+    // whole. Its readings are not changes to the old one's.
+    s.timer(() => {
+      if (!s.alive()) return;
+      const after = rows();
+      if (after.title === title) return outcome(readings, said, '');
+      Object.assign(state, { setting: 0, reading: 0, action: 0, visited: {} });
+      show(after);
+      say(`${sentence(after.title)} ${experimentsLine(after)}`);
+    }, 600);
   }
 
   // While PhET's draggable has focus: say what changed when the keys rest, and take focus back
