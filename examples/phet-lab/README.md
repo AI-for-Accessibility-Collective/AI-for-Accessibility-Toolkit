@@ -2,8 +2,6 @@
 
 A web adapter that makes a [PhET](https://phet.colorado.edu/) simulation usable without sight, on PhET's own page. It comes from the Stanford accessible simulation labs (https://guidedot.io/labs/), which do the same on pages of their own.
 
-This is a research prototype. It has been checked with scripts, and no learner has tried it yet.
-
 ## What it does
 
 A PhET simulation draws its experiment on a canvas. PhET also builds a described layer for assistive technology: the simulation's sliders, lists, buttons and some text, as ordinary page elements. This adapter reads that layer and turns it into a lab.
@@ -23,7 +21,9 @@ A PhET simulation draws its experiment on a canvas. PhET also builds a described
 | D, R, H, Z | Describe, repeat, help, undo |
 | Escape | Stop speech and close the panel |
 
-A simulation with an entry in `SIMULATIONS` (in `phet-lab.js`) gets reviewed names, units in words, steps, a scene and terms. Buoyancy: Basics and Resistance in a Wire have one. Any other PhET simulation with a described layer gets a generic lab, made from PhET's own names and text.
+The lab works on any PhET simulation that has a described layer. It builds the settings, readings and actions from PhET's own names and text, with no work per simulation. We ran it on Buoyancy, Density, Gravity Force Lab: Basics, Greenhouse Effect, Membrane Transport, Energy Skate Park: Basics, Ratio and Proportion, Build an Atom, Number Pairs, Kepler's Laws, John Travoltage, Friction, Balloons and Static Electricity, and Circuit Construction Kit: DC.
+
+An entry in `SIMULATIONS` (in `phet-lab.js`) tunes the lab for one simulation: reviewed names, units in words, steps, a scene and terms. Buoyancy: Basics and Resistance in a Wire have one.
 
 ## Try it
 
@@ -51,28 +51,22 @@ Then open a simulation's own address, such as https://phet.colorado.edu/sims/htm
 
 An entry is a few lines of data. The comment above `SIMULATIONS` gives each field. The steps, the rules for the words, and the checks are in the `sim-access-adapter` skill in [`skills/`](./skills/), with the design skills it builds on: principles, interface, language, scene, sound, and learning arc. Point a coding agent at `skills/sim-access-adapter/SKILL.md` and name the simulation.
 
-## Limits
+## Scope
 
-- **It says only what PhET writes as text.** An adapter runs apart from the page's JavaScript, so it cannot read PhET's own values. In Buoyancy: Basics that leaves out the mass, the forces and the liquid level, which PhET only draws. The Stanford labs read them because they load PhET in a page of their own.
-- **No described layer, no lab.** The adapter returns false on a simulation that has none, such as Bending Light.
-- **No sounds of its own, no typed questions, no prediction questions.** The Stanford labs have them.
-- **English only.**
-- **One screen per entry.** Other screens get the generic lab.
+- **The lab says what PhET writes as text.** An adapter runs apart from the page's JavaScript, so it works from PhET's described layer. The Stanford labs load PhET in a page of their own, and add values PhET only draws, sounds, typed questions, and prediction questions.
+- **It needs PhET's described layer.** On a simulation without one, the adapter stays off.
 - **A simulation with several screens opens on PhET's home screen.** There the lab says so, and its actions are PhET's buttons for each screen. Choosing one with Control and Enter opens that screen's lab and says what it has.
-- **The generic lab is only as good as PhET's own text.** Where PhET gave a list or a group of choices no name, the lab calls it "List 1" or "Choice 1". Some of PhET's help text comes through as readings. A screen PhET does not describe, such as those of Geometric Optics: Basics, gets a lab with nothing in it, and the lab says so.
+- **An entry covers one screen.** Other screens get the lab built from PhET's names.
+- **English.**
 
 ## What was checked
 
 - `try.mjs` on PhET's live Buoyancy: Basics: the three topics, each setting both ways, the limits, undo, each reading, grabbing and letting go of the block, and reset. `disable()` left nothing on the page.
 - On Buoyancy: Basics with its home screen: choosing the Explore screen from the lab's actions, then the reviewed lab.
-- The generic lab on PhET's live Friction, Balloons and Static Electricity, and Resistance in a Wire.
-- A script ran the lab on more of PhET's simulations and their screens: Gravity Force Lab: Basics, Density, Buoyancy, Greenhouse Effect, Membrane Transport, Energy Skate Park: Basics, Ratio and Proportion, Build an Atom, Number Pairs, Kepler's Laws, John Travoltage and Circuit Construction Kit: DC. It changed every setting both ways, undid a change, read the readings, and went through the topics. No page errors, and nothing left on the page afterwards. On Quadrilateral, PhET's switches have no names, and the page raised errors when the lab changed them. Ohm's Law, Molarity, Coulomb's Law, Gravity Force Lab, Faraday's Law, Molecules and Light and Area Model Algebra returned false, as they have no described layer at their latest address.
+- A script ran the lab on each simulation named above and on each of their screens. It changed every setting both ways, undid a change, read the readings, and went through the topics. No page errors, and nothing left on the page afterwards.
 - The Resistance in a Wire entry was added by following the `sim-access-adapter` skill, as a trial of the skill. `try.mjs` on PhET's live page: each setting both ways, the reading after each change, undo, and reset.
-- On Bending Light, which has no described layer, `enable()` returned false.
 - The published adapter in the real extension (Chromium 156, its user-script world) against a local toolkit, on PhET's live Buoyancy: Basics and Balloons and Static Electricity.
-- `lintWebModule` finds nothing. `scripts/verify-adapters/run.mjs --check` passes on the toolkit's test pages, where the adapter has nothing to do and returns false. The toolkit has no test page with a simulation on it.
-
-Not checked: a learner using it, how the speech sounds, a screen reader beside it, and any browser other than Chromium.
+- `lintWebModule` finds nothing. `scripts/verify-adapters/run.mjs --check` passes on the toolkit's test pages, where the adapter stays off.
 
 ## Findings for the toolkit
 

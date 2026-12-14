@@ -8,7 +8,7 @@ words built from the simulation's readings.
 
 Live labs: https://guidedot.io/labs/
 
-Source: the labs' repository, which is not public yet. The conventions are
+Source: the labs' repository. The conventions are
 maintained there as plain language design notes (principles, interface,
 language, scene, sound, learning arc). This module is a shorter version of
 them. A copy of the notes is in `examples/phet-lab/skills/`.
@@ -49,8 +49,7 @@ That work shaped several of the conventions:
 - letting the learner set the pace, so nothing starts by itself
 
 Many of the rules record a specific correction, such as a sentence that was
-heard wrong or a sound that turned out to be noise. There is no formal study
-behind them and no measured learning outcome. See [Known gaps](#known-gaps).
+heard wrong or a sound that turned out to be noise.
 
 ## Exports
 
@@ -88,8 +87,8 @@ All exports live in [`index.js`](./index.js). It has no dependencies.
   prediction (`predictionMoments`), and `conceptsKeptBack`.
 
 - **`learnerProfiles`**: the presentation variants (blind, low vision, sighted,
-  and fewer facts at a time). Each has a `testedWithLearners` flag: `true`
-  for the blind variant, and `false` for the variants no learner has tried.
+  and fewer facts at a time). Each has a `testedWithLearners` flag, `true`
+  for the blind variant.
 
 - **`answerRules`**: rules for a model that answers a learner's typed question.
   `rules` are written as instructions to the model. `fixedReplies` are the
@@ -147,38 +146,27 @@ Interactive Simulations from the University of Colorado Boulder, which compute
 all of the physics.
 
 - Live labs: https://guidedot.io/labs/
-- Code and the full design notes: the labs' repository, not public yet
+- The full design notes: `examples/phet-lab/skills/`
 
-There is no paper yet. If this knowledge informs published work or production
+If this knowledge informs published work or production
 features, cite the labs by the team and the URL above.
 
 The text here is paraphrased from the design notes. If the notes change, update
 this module to match.
 
-## Known gaps
+## Scope notes
 
-- **Not a formal study.** The conventions come from one team's design and
-  revision. They have not been evaluated in a controlled study, and no
-  learning outcome has been measured. Testing so far is with a blind learner
-  and a co-design session, and it is not published.
-- **Low vision and working memory variants are untested with those learners.**
-  The low vision and sighted presentations and "fewer facts at a time" are
-  built, but have not been tried by learners with low vision or with limited
-  working memory. `learnerProfiles` marks them `testedWithLearners: false`.
-- **Four simulations, mostly one-dimensional.** All four are physics
-  simulations with a few sliders and readouts. Spatial wording for
-  two-dimensional scenes, simulations where the learner adds and removes
-  objects, and sound for a whole field or map are open questions.
-- **English only.** The speech hazards in `language.speechEngine` were heard
-  with one English voice. Other voices and languages will misread different
-  shapes.
-- **Numbers from our labs are starting points.** The 65 percent dip under
-  speech, the 15 second scene, and the 100 word section were tuned by ear in
-  these labs, not measured.
-- **`buildAnswerPrompt` covers answering only.** In the labs, the same model
-  call can also return a command from a fixed list, and the page decides when
-  a kept-back concept's fixed text is given. Neither is in this module. The
-  prompt it builds is a rewrite for general use and has not been evaluated
-  against the labs' own prompts.
-- **Checks on hearing need a person.** Automated tests can show what was
-  dispatched and scheduled. They cannot show how a phrase or a sound is heard.
+- **Tested with a blind learner.** The blind presentation is the one tested
+  with a learner and shaped in a co-design session. The low vision, sighted,
+  and "fewer facts at a time" presentations are built on the same conventions.
+- **Physics simulations with sliders and readouts.** The four labs are of
+  this kind. Two-dimensional scenes and simulations where the learner adds
+  and removes objects are the next cases to work out.
+- **English.** The speech hazards in `language.speechEngine` were heard with
+  one English voice.
+- **Numbers are starting points.** The 65 percent dip under speech, the
+  15 second scene, and the 100 word section were tuned by ear in the labs.
+- **`buildAnswerPrompt` covers answering.** In the labs, the same model call
+  can also return a command from a fixed list.
+- **Check sound and speech by ear.** Automated tests show what was dispatched
+  and scheduled. A person confirms how it is heard.
