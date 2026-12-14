@@ -58,10 +58,12 @@ An entry is a few lines of data. The comment above `SIMULATIONS` gives each fiel
 - **No sounds of its own, no typed questions, no prediction questions.** The Stanford labs have them.
 - **English only.**
 - **One screen per entry.** Other screens get the generic lab.
+- **A simulation with several screens opens on PhET's home screen.** There the lab has no settings, and its actions are PhET's buttons for each screen. Choosing one with Control and Enter gives that screen's lab.
 
 ## What was checked
 
 - `try.mjs` on PhET's live Buoyancy: Basics: the three topics, each setting both ways, the limits, undo, each reading, grabbing and letting go of the block, and reset. `disable()` left nothing on the page.
+- On Buoyancy: Basics with its home screen: choosing the Explore screen from the lab's actions, then the reviewed lab.
 - The generic lab on PhET's live Friction, Balloons and Static Electricity, and Resistance in a Wire.
 - The Resistance in a Wire entry was added by following the `sim-access-adapter` skill, as a trial of the skill. `try.mjs` on PhET's live page: each setting both ways, the reading after each change, undo, and reset.
 - On Bending Light, which has no described layer, `enable()` returned false.

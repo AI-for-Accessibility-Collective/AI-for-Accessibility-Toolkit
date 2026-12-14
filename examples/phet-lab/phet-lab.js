@@ -150,7 +150,9 @@ function createLab(s, toolkit, options) {
     const root = layer();
     const out = { title: '', overview: [], settings: [], readings: [], actions: [] };
     if (!root) return out;
-    const article = root.querySelector('article') || root;
+    // A simulation with several screens has one article for each, and for its home screen. All but
+    // the one in front are hidden.
+    const article = [...root.querySelectorAll('article')].find(shown) || root.querySelector('article') || root;
     out.title = clean(article.querySelector('h1')?.textContent);
     const sections = [...article.querySelectorAll('section')].filter(shown);
     const areas = sections.length ? sections : [article];
